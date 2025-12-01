@@ -11,6 +11,7 @@ import org.example.demoescqrsaxon.commanapi.events.AccountCreatedEvent;
 import org.example.demoescqrsaxon.commanapi.events.AccountCreditedEvent;
 import org.example.demoescqrsaxon.commanapi.events.AccountDebitedEvent;
 import org.example.demoescqrsaxon.commanapi.queries.GetAccountByIdQuery;
+import org.example.demoescqrsaxon.commanapi.queries.GetAllAccountsQuery;
 import org.example.demoescqrsaxon.query.entities.Account;
 import org.example.demoescqrsaxon.query.entities.Operation;
 import org.example.demoescqrsaxon.query.repositories.AccountRepository;
@@ -78,7 +79,10 @@ public class AccountServiceHandler {
         accountRepository.save(account);
     }
 
-
+    @QueryHandler
+    public List<Account> on(GetAllAccountsQuery query){
+        return accountRepository.findAll();
+    }
     @QueryHandler
     public Account on(GetAccountByIdQuery query){
         return accountRepository.findById(query.getId()).get();
